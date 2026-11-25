@@ -1,3 +1,12 @@
 {
-    "liveServer.settings.port": 5503
+    "liveServer.settings.port": 5503,
+    "php.validate.executablePath": "C:\\laragon\\bin\\php\\php-8.3.36-Win32-vs16-x64\\php.exe",
+    "intelephense.environment.includePaths": [
+        "laravel",
+        "laravel/vendor"
+    ],
+    "intelephense.files.associations": [
+        "*.php",
+        "*.blade.php"
+    ]
 }
