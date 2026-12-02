@@ -24,7 +24,7 @@ class JwtMiddleware
 
         if (! $token) {
             return response()->json([
-                'message' => 'Unauthenticated.',
+                'message' => 'Unauthorized',
             ], 401);
         }
 
@@ -35,14 +35,14 @@ class JwtMiddleware
 
             if (! $user) {
                 return response()->json([
-                    'message' => 'Token is invalid.',
+                    'message' => 'Token invalid',
                 ], 401);
             }
 
             $request->setUserResolver(static fn () => $user);
         } catch (Throwable) {
             return response()->json([
-                'message' => 'Token is invalid.',
+                'message' => 'Token invalid',
             ], 401);
         }
 

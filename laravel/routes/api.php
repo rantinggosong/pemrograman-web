@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MenuApiController;
+use App\Http\Controllers\Api\ProgramController;
 use Illuminate\Support\Facades\Route;
 
 // Week 11 Task 01: Public Login Endpoint untuk memperoleh JWT Token
@@ -12,4 +13,10 @@ Route::middleware('jwt.auth')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/categories', [MenuApiController::class, 'categories']);
     Route::apiResource('menus', MenuApiController::class);
+
+    // Week 11 & 12: Protected Program API endpoints
+    Route::get('/programs', [ProgramController::class, 'index']);
+    Route::post('/programs', [ProgramController::class, 'store']);
+    Route::put('/programs/{id}', [ProgramController::class, 'update']);
+    Route::delete('/programs/{id}', [ProgramController::class, 'destroy']);
 });
