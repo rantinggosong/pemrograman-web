@@ -12,7 +12,7 @@ Dokumen ini berada sejajar dengan folder project dan disusun sesuai urutan prior
 2. *(Jika kamu me-rename folder `demo_modul4` menjadi `demo_modul4-5` secara manual, jalankan ulang `php artisan storage:link` sekali setelah rename).*
 3. Masuk ke folder project di Terminal Laragon (`λ`), reset DB, cek route, lalu nyalakan server:
 ```cmd
-cd /d "D:\perkuliahan_semester_5\praktikum\web\web\demo_modul4"
+cd /d "D:\perkuliahan_semester_5\praktikum\web\web\demo_modul4-5"
 php artisan migrate:fresh --seed
 php artisan route:list --path=api
 php artisan serve
