@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Manager · CORS &amp; API Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Pertemuan 13 · Task 01–03</p>
+                <h1 class="text-2xl font-extrabold text-slate-900">Integrasi Frontend &amp; Laravel REST API</h1>
+                <p class="text-sm text-slate-600">Origin Frontend: <code class="bg-slate-200 px-1.5 py-0.5 rounded" id="current-origin"></code> &rarr; API: <code class="bg-slate-200 px-1.5 py-0.5 rounded">http://localhost:8000/api</code></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="auth-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Belum Login</span>
+                <button id="btn-logout" type="button" class="hidden px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-semibold text-slate-800">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Alert Status (Success / Error) -->
+        <div id="alert-box" class="hidden p-4 rounded-xl border text-sm font-medium"></div>
+
+        <!-- Panel Login JWT -->
+        <section id="login-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">1. Login JWT (POST /api/login)</h2>
+            <p class="text-xs text-slate-500 mb-4">Endpoint <code>/api/programs</code> dilindungi JWT Middleware. Login terlebih dahulu untuk memperoleh Bearer token.</p>
+            <form id="login-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                <div>
+                    <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                    <input id="login-email" type="email" value="user@example.com" required
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                    <input id="login-password" type="password" value="password" required
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
+                    Login &amp; Ambil Token
+                </button>
+            </form>
+        </section>
+
+        <!-- Panel Form Create / Update Program (Task 03) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="form-title" class="text-lg font-bold text-slate-900">2. Tambah Program (POST /api/programs)</h2>
+                <button id="btn-cancel-edit" type="button" class="hidden px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-semibold">
+                    Batal Edit
+                </button>
+            </div>
+            <form id="program-form" class="space-y-4">
+                <input type="hidden" id="program-id" value="">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="program-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Program</label>
+                        <input id="program-name" type="text" required placeholder="Contoh: Program Pendidikan"
+                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="program-image" class="block text-xs font-semibold text-slate-700 mb-1">Gambar Program (Opsional, maks. 2 MB)</label>
+                        <input id="program-image" type="file" accept="image/*"
+                            class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-slate-800 file:text-white file:text-xs file:font-semibold">
+                    </div>
+                </div>
+                <div>
+                    <label for="program-description" class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi</label>
+                    <textarea id="program-description" rows="2" placeholder="Deskripsi singkat program..."
+                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <button id="btn-submit-program" type="submit" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+                    Simpan Program
+                </button>
+            </form>
+        </section>
+
+        <!-- Panel Daftar Program (Task 02: GET /api/programs) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">3. Daftar Program (GET /api/programs)</h2>
+                    <p class="text-xs text-slate-500">Data diambil secara dinamis dari Laravel API menggunakan Fetch API.</p>
+                </div>
+                <button id="btn-refresh" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition">
+                    Muat Ulang Data
+                </button>
+            </div>
+            <div id="program-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="text-sm text-slate-500 col-span-full">Silakan login terlebih dahulu untuk memuat daftar program.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="./programs.js"></script>
+</body>
+</html>

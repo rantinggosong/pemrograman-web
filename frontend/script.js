@@ -138,7 +138,10 @@ async function ambilDataMenu() {
     tombolNavigasi.style.display = 'none';
 
     try {
-        const response = await fetch('../backend/menu.json');
+        let response = await fetch('../backend/menu.json');
+        if (!response.ok) {
+            response = await fetch('./menu.json');
+        }
         if (!response.ok) {
             throw new Error("Gagal mengambil data");
         }
