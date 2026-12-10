@@ -40,76 +40,155 @@ php artisan serve
 
 ## 3. Cheat Sheet Uji Postman (Secukupnya — Bobot 5%)
 
-Base URL: `http://127.0.0.1:8000/api` | Header wajib semua request: `Accept: application/json`
+- **Base URL:** `http://127.0.0.1:8000/api`
+- **Header Wajib (semua request):** `Accept: application/json`
+
+---
 
 ### A. Alur Autentikasi & Middleware (`401` vs `200`)
-1. **Register (`POST /api/auth/register`) — Auth: `No Auth`**  
-   Body (`raw -> JSON`):
-   ```json
-   {
-       "name": "User Baru",
-       "email": "userbaru@flipplay.test",
-       "password": "password123"
-   }
-   ```
-   $\rightarrow$ **`201 Created`** (`role` otomatis `'user'`, meskipun mencoba kirim `"role": "creator"` tetap jadi `'user'`).
 
-2. **Cek Protected Route Tanpa Token (`GET /api/auth/me`) — Auth: `No Auth`**  
-   Body: `none` $\rightarrow$ **`401 Unauthorized`** (`{"message": "Unauthenticated."}`).
+#### 1. Register User Baru
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/auth/register`
+- **Auth:** `No Auth`
+- **Body (`raw` -> `JSON`):**
+  ```json
+  {
+      "name": "User Baru",
+      "email": "userbaru@flipplay.test",
+      "password": "password123"
+  }
+  ```
+- **Expected Response:** **`201 Created`** (`role` otomatis `'user'`, meskipun mencoba kirim `"role": "creator"` tetap menjadi `'user'`).
 
-3. **Login sebagai User Biasa (`POST /api/auth/login`) — Auth: `No Auth`**  
-   Body (`raw -> JSON`):
-   ```json
-   {
-       "email": "alice@flipplay.test",
-       "password": "password"
-   }
-   ```
-   $\rightarrow$ **`200 OK`** + dapat **`token` User**.
+#### 2. Cek Protected Route Tanpa Token
+- **Method & URL:** `GET` `http://127.0.0.1:8000/api/auth/me`
+- **Auth:** `No Auth`
+- **Body:** `none`
+- **Expected Response:** **`401 Unauthorized`** (`{"message": "Unauthenticated."}`).
 
-4. **Akses Profil User (`GET /api/auth/me`) — Auth: `Bearer Token` (`token` User)**  
-   $\rightarrow$ **`200 OK`** (tampil profil Alice dengan `"role": "user"`).
+#### 3. Login sebagai User Biasa
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/auth/login`
+- **Auth:** `No Auth`
+- **Body (`raw` -> `JSON`):**
+  ```json
+  {
+      "email": "alice@flipplay.test",
+      "password": "password"
+  }
+  ```
+- **Expected Response:** **`200 OK`** + mendapatkan **`token` User**.
+
+#### 4. Akses Profil User
+- **Method & URL:** `GET` `http://127.0.0.1:8000/api/auth/me`
+- **Auth:** `Bearer Token` (`token` User)
+- **Body:** `none`
+- **Expected Response:** **`200 OK`** (menampilkan profil Alice dengan `"role": "user"`).
+
+---
 
 ### B. Alur RBAC, Creator Studio & File Upload (`403` vs `201/200`)
-5. **User Biasa Mencoba Akses Creator Studio (`GET /api/creator/media`) — Auth: `Bearer Token` (`token` User)**  
-   $\rightarrow$ **`403 Forbidden`** (`{"message": "Forbidden"}`). *(Bukti RBAC menolak role `user`!).*
 
-6. **Login sebagai Creator (`POST /api/auth/login`) — Auth: `No Auth`**  
-   Body (`raw -> JSON`):
-   ```json
-   {
-       "email": "creator@flipplay.test",
-       "password": "password"
-   }
-   ```
-   $\rightarrow$ **`200 OK`** + dapat **`token` Creator**.
+#### 5. User Biasa Mencoba Akses Creator Studio
+- **Method & URL:** `GET` `http://127.0.0.1:8000/api/creator/media`
+- **Auth:** `Bearer Token` (`token` User)
+- **Body:** `none`
+- **Expected Response:** **`403 Forbidden`** (`{"message": "Forbidden"}`) *(bukti RBAC menolak role `user`)*.
 
-7. **Creator Upload Konten + Gambar (`POST /api/creator/media`) — Auth: `Bearer Token` (`token` Creator)**  
-   Body (`form-data`):
-   * `title` (`Text`): `Inception`
-   * `type` (`Text`): `movie`
-   * `genre` (`Text`): `Sci-Fi, Action`
-   * `rating` (`Text`): `8.8`
-   * `release_year` (`Text`): `2010`
-   * `duration_minutes` (`Text`): `148`
-   * `director` (`Text`): `Christopher Nolan`
-   * `file_path` (`File`): pilih gambar `.jpg` / `.png`  
-   $\rightarrow$ **`201 Created`** (dapat `id: 5`, `file_path`, dan `file_url` — klik `file_url` untuk buka gambar di browser!).
+#### 6. Login sebagai Creator
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/auth/login`
+- **Auth:** `No Auth`
+- **Body (`raw` -> `JSON`):**
+  ```json
+  {
+      "email": "creator@flipplay.test",
+      "password": "password"
+  }
+  ```
+- **Expected Response:** **`200 OK`** + mendapatkan **`token` Creator**.
 
-8. **Creator Update Konten (`POST /api/creator/media/5`) — Auth: `Bearer Token` (`token` Creator)**  
-   Body (`form-data`): `_method` (`Text`: `PATCH`), `rating` (`Text`: `9.0`), `file_path` (`File`: gambar baru)  
-   $\rightarrow$ **`200 OK`** (file lama otomatis terhapus, diganti file baru).
+#### 7. Creator Upload Konten + Gambar
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/creator/media`
+- **Auth:** `Bearer Token` (`token` Creator)
+- **Body (`form-data`):**
 
-9. **Creator Hapus Konten (`DELETE /api/creator/media/5`) — Auth: `Bearer Token` (`token` Creator)**  
-   $\rightarrow$ **`200 OK`** (konten & file terhapus).
+  | Key | Type | Value |
+  | :--- | :--- | :--- |
+  | `title` | `Text` | `Inception` |
+  | `type` | `Text` | `movie` |
+  | `genre` | `Text` | `Sci-Fi, Action` |
+  | `rating` | `Text` | `8.8` |
+  | `release_year` | `Text` | `2010` |
+  | `duration_minutes` | `Text` | `148` |
+  | `director` | `Text` | `Christopher Nolan` |
+  | `file_path` | `File` | Pilih file gambar (`.jpg` / `.png` / `.webp`) |
+
+- **Expected Response:** **`201 Created`** (mendapatkan `id: 5`, `file_path`, dan `file_url` — klik `file_url` untuk membuka gambar di browser).
+
+#### 8. Creator Update Konten + Ganti Gambar
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/creator/media/5`
+- **Auth:** `Bearer Token` (`token` Creator)
+- **Body (`form-data`):**
+
+  | Key | Type | Value |
+  | :--- | :--- | :--- |
+  | `_method` | `Text` | `PATCH` |
+  | `rating` | `Text` | `9.0` |
+  | `file_path` | `File` | Pilih file gambar baru |
+
+- **Expected Response:** **`200 OK`** (file gambar lama otomatis terhapus dan diganti file baru).
+
+#### 9. Creator Hapus Konten
+- **Method & URL:** `DELETE` `http://127.0.0.1:8000/api/creator/media/5`
+- **Auth:** `Bearer Token` (`token` Creator)
+- **Body:** `none`
+- **Expected Response:** **`200 OK`** (konten dan file gambar terhapus).
+
+---
 
 ### C. Alur Publik, Koleksi User, Validasi & Logout
-10. **Public Catalog (`GET /api/media?search=Frieren`) — Auth: `No Auth`** $\rightarrow$ **`200 OK`**.
-11. **Koleksi User (`POST /api/users/2/collection`) — Auth: `Bearer Token` (`token` User)**  
-    Body (`raw -> JSON`): `{"media_id": 3}` $\rightarrow$ **`201 Created`** (klik Send **2x** untuk membuktikan gagal **`409 Conflict`**).
-12. **Failure Upload Validasi (`POST /api/creator/media`) — Auth: `Bearer Token` (`token` Creator)**  
-    Upload file bukan gambar (misal `.txt`/`.pdf`) atau judul kosong $\rightarrow$ **`422 Unprocessable Entity`**.
-13. **Logout (`POST /api/auth/logout`) — Auth: `Bearer Token`** $\rightarrow$ **`200 OK`**, lalu hit ulang `GET /api/auth/me` pakai token yang sama $\rightarrow$ **`401 Unauthorized`**.
+
+#### 10. Public Catalog (Pencarian Media)
+- **Method & URL:** `GET` `http://127.0.0.1:8000/api/media?search=Frieren`
+- **Auth:** `No Auth`
+- **Body:** `none`
+- **Expected Response:** **`200 OK`** (menampilkan daftar media sesuai kata kunci).
+
+#### 11. Tambah ke Koleksi User & Uji Duplikat (`409`)
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/users/2/collection`
+- **Auth:** `Bearer Token` (`token` User)
+- **Body (`raw` -> `JSON`):**
+  ```json
+  {
+      "media_id": 3
+  }
+  ```
+- **Expected Response:**
+  - Send ke-1 -> **`201 Created`** (media berhasil masuk koleksi).
+  - Send ke-2 -> **`409 Conflict`** (gagal karena media sudah ada di koleksi).
+
+#### 12. Failure Upload Validasi (`422`)
+- **Method & URL:** `POST` `http://127.0.0.1:8000/api/creator/media`
+- **Auth:** `Bearer Token` (`token` Creator)
+- **Body (`form-data`):**
+
+  | Key | Type | Value |
+  | :--- | :--- | :--- |
+  | `title` | `Text` | *(kosongkan)* atau isi valid lalu upload file non-gambar |
+  | `file_path` | `File` | Pilih file non-gambar (`.txt` / `.pdf`) |
+
+- **Expected Response:** **`422 Unprocessable Entity`** (validasi menolak input/file tidak valid).
+
+#### 13. Logout & Verifikasi Blacklist Token (`401`)
+1. **Logout:**
+   - **Method & URL:** `POST` `http://127.0.0.1:8000/api/auth/logout`
+   - **Auth:** `Bearer Token`
+   - **Body:** `none`
+   - **Expected Response:** **`200 OK`**
+2. **Hit Ulang dengan Token Lama:**
+   - **Method & URL:** `GET` `http://127.0.0.1:8000/api/auth/me`
+   - **Auth:** `Bearer Token` (token yang sama sebelum logout)
+   - **Body:** `none`
+   - **Expected Response:** **`401 Unauthorized`** (token sudah masuk blacklist).
 
 ---
 
