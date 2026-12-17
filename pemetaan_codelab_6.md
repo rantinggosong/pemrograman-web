@@ -1,33 +1,33 @@
-# Pemetaan Rubrik & Arsitektur — Codelab Modul 6
+# Pemetaan Rubrik & Arsitektur — Codelab Modul 6 (Versi Terbaru)
 
-Dokumen ini memetakan seluruh aspek penilaian **Codelab Modul 6 (Total 10%)** pada `modul 6.pdf` (halaman 24 & 27) ke struktur folder monorepo `CODELAB-4-WEB` (`backend/` + `frontend/`).
+Dokumen ini memetakan seluruh aspek penilaian **Codelab Modul 6 (Total 10%)** berdasarkan `modul_6_terbaru.pdf` (halaman 6, 27, dan 30) ke struktur monorepo `CODELAB-4-WEB` (`backend/` + `frontend/`).
 
 ---
 
-## 1. Peta Rubrik Codelab (10%)
+## 1. Peta Rubrik Codelab Terbaru (Hal. 30 — Total 10%)
 
-| Rubrik Codelab (Hal. 27) | Bobot | File yang Diperlihatkan (Kode) | Implementasi & Kesesuaian Modul |
+| Rubrik Codelab (Hal. 30) | Bobot | File yang Diperlihatkan (Kode) | Implementasi & Kesesuaian Modul Terbaru |
 | :--- | :---: | :--- | :--- |
-| **1. Base URL API tersentralisasi (bukan hardcode berulang)** | **2%** | • `CODELAB-4-WEB/frontend/js/config.js`<br>• `CODELAB-4-WEB/frontend/js/app.js`<br>• `CODELAB-4-WEB/backend/config/cors.php` | Konstanta `API_BASE_URL` disimpan terpusat di `config.js` (`http://127.0.0.1:8000/api`) dan di-import oleh `app.js` untuk seluruh pemanggilan `fetch`. CORS backend mengizinkan origin Live Server (`http://127.0.0.1:5500`). |
-| **2. Integrasi GET (katalog buku) dengan loading & error state** | **4%** | • `CODELAB-4-WEB/frontend/js/app.js` (`fetchBooks`, `renderCatalog`, `renderBookItem`, `setCatalogStatus`)<br>• `CODELAB-4-WEB/backend/app/Http/Controllers/BookController.php` (`index`)<br>• `CODELAB-4-WEB/backend/app/Http/Resources/BookResource.php` | Memanggil `GET ${API_BASE_URL}/books`, menampilkan loading state (`Memuat data buku...`), merender data asli database (`id`, `title`, `author`, `is_available`, `member`, `file_path`, `file_url`) secara aman (`textContent`), serta menampilkan pesan error jika `fetch` gagal / server mati. |
-| **3. Integrasi POST (form tambah buku) dengan penanganan sukses & error 422 per field** | **4%** | • `CODELAB-4-WEB/frontend/index.html` (`<form id="book-form" novalidate>`, `#error-title`, `#error-author`, `#error-file_path`)<br>• `CODELAB-4-WEB/frontend/js/app.js` (`submitBook`, `renderFieldErrors`, `clearFieldErrors`)<br>• `CODELAB-4-WEB/backend/app/Http/Requests/StoreBookRequest.php` | Mengirim `POST ${API_BASE_URL}/books` memakai `FormData` + header `Accept: application/json`. Jika valid (`201 Created`), form di-reset dan `fetchBooks()` memperbarui daftar **tanpa reload halaman**. Jika tidak valid (`422`), `renderFieldErrors()` menampilkan pesan error per field tepat di bawah input terkait, bukan `alert()` generik. |
+| **1. Konfigurasi terpusat lewat `apiFetch`** | **5%** | • `frontend/js/config.js`<br>• `frontend/js/api.js` (`apiFetch`)<br>• `frontend/js/app.js`<br>• `backend/config/cors.php` | Base URL disimpan terpusat di `config.js` (`API_BASE_URL`). Seluruh request (`GET`, `POST`, `DELETE`) berjalan melalui satu fungsi **`apiFetch(endpoint, options)`** yang otomatis menyusun URL, melampirkan header `Accept`/`Content-Type`/`Authorization`, memeriksa `response.ok`, dan melempar error terstruktur (`error.status`, `error.body`). |
+| **2. `GET`, `POST`, `DELETE` buku** | **5%** | • `frontend/index.html` (`<form id="book-form" novalidate>`, `#error-title`, `#error-author`, `#error-file_path`)<br>• `frontend/js/app.js` (`fetchBooks`, `submitBook`, `deleteBook`, `renderFieldErrors`)<br>• `backend/app/Http/Controllers/BookController.php` & `StoreBookRequest.php` | • **`GET /api/books`:** Loading state (`Memuat data buku...`), render data asli database, dan error state jika gagal.<br>• **`POST /api/books`:** Pencegahan double-submit, sukses `201` auto-refresh tanpa reload, gagal `422` tampil per field (bukan `alert()` generik).<br>• **`DELETE /api/books/{id}`:** Meminta konfirmasi `confirm()` sebelum menghapus; jika dibatalkan **tidak ada request terkirim**, jika dikonfirmasi buku hilang dari UI & database. |
 
 ---
 
-## 2. Struktur Arsitektur Project (`CODELAB-4-WEB`)
+## 2. Struktur Arsitektur (`CODELAB-4-WEB`)
 
 ```text
 CODELAB-4-WEB/
 ├── backend/                     # REST API Laravel (Modul 4-5)
-│   ├── app/Http/Controllers/    # BookController (index, store, dll.)
+│   ├── app/Http/Controllers/    # BookController (index, store, destroy)
 │   ├── app/Http/Requests/       # StoreBookRequest (validasi 422)
-│   ├── app/Http/Resources/      # BookResource (format JSON konsisten)
-│   ├── config/cors.php          # Konfigurasi allowed_origins Live Server
-│   └── routes/api.php           # Endpoint /api/books (public GET & POST)
+│   ├── app/Http/Resources/      # BookResource (format JSON + file_url)
+│   ├── config/cors.php          # allowed_origins Live Server (5500) & Vite (5173)
+│   └── routes/api.php           # Endpoint /api/books (GET, POST, DELETE)
 └── frontend/                    # Frontend HTML/CSS/JS Murni (Modul 6)
-    ├── index.html               # Form tambah buku + kontainer katalog
-    ├── css/style.css            # Styling clean & indikator error/status
+    ├── index.html               # Form tambah buku + katalog buku
+    ├── css/style.css            # Styling clean & indikator status/error
     └── js/
         ├── config.js            # Sentralisasi API_BASE_URL
-        └── app.js               # Logika fetch GET/POST, state, & DOM render
+        ├── api.js               # Fungsi terpusat apiFetch()
+        └── app.js               # fetchBooks(), submitBook(), deleteBook()
 ```
