@@ -22,7 +22,7 @@
 **Yang diperlihatkan (Kode):**
 1. Buka `frontend/js/config.js` $\rightarrow$ tunjukkan `API_BASE_URL` disimpan dalam satu variabel terpusat.
 2. Buka `frontend/js/api.js` $\rightarrow$ tunjukkan fungsi **`apiFetch(endpoint, options)`** yang menangani URL, header (`Accept`, `Content-Type`, `Authorization`), dan pengecekan `response.ok` di satu tempat.
-3. Buka `frontend/js/app.js` $\rightarrow$ tunjukkan `fetchBooks()`, `submitBook()`, dan `deleteBook()` semuanya memanggil `apiFetch(...)` tanpa menulis ulang `fetch()` maupun base URL.
+3. Buka `frontend/js/index.js` $\rightarrow$ tunjukkan `fetchBooks()`, `submitBook()`, dan `deleteBook()` semuanya memanggil `apiFetch(...)` tanpa menulis ulang `fetch()` maupun base URL.
 4. *(Jika ditanya CORS)* Buka `backend/config/cors.php` $\rightarrow$ `allowed_origins` mencakup `http://127.0.0.1:5500`.
 
 ---

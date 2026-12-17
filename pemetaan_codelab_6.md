@@ -8,8 +8,8 @@ Dokumen ini memetakan seluruh aspek penilaian **Codelab Modul 6 (Total 10%)** be
 
 | Rubrik Codelab (Hal. 30) | Bobot | File yang Diperlihatkan (Kode) | Implementasi & Kesesuaian Modul Terbaru |
 | :--- | :---: | :--- | :--- |
-| **1. Konfigurasi terpusat lewat `apiFetch`** | **5%** | • `frontend/js/config.js`<br>• `frontend/js/api.js` (`apiFetch`)<br>• `frontend/js/app.js`<br>• `backend/config/cors.php` | Base URL disimpan terpusat di `config.js` (`API_BASE_URL`). Seluruh request (`GET`, `POST`, `DELETE`) berjalan melalui satu fungsi **`apiFetch(endpoint, options)`** yang otomatis menyusun URL, melampirkan header `Accept`/`Content-Type`/`Authorization`, memeriksa `response.ok`, dan melempar error terstruktur (`error.status`, `error.body`). |
-| **2. `GET`, `POST`, `DELETE` buku** | **5%** | • `frontend/index.html` (`<form id="book-form" novalidate>`, `#error-title`, `#error-author`, `#error-file_path`)<br>• `frontend/js/app.js` (`fetchBooks`, `submitBook`, `deleteBook`, `renderFieldErrors`)<br>• `backend/app/Http/Controllers/BookController.php` & `StoreBookRequest.php` | • **`GET /api/books`:** Loading state (`Memuat data buku...`), render data asli database, dan error state jika gagal.<br>• **`POST /api/books`:** Pencegahan double-submit, sukses `201` auto-refresh tanpa reload, gagal `422` tampil per field (bukan `alert()` generik).<br>• **`DELETE /api/books/{id}`:** Meminta konfirmasi `confirm()` sebelum menghapus; jika dibatalkan **tidak ada request terkirim**, jika dikonfirmasi buku hilang dari UI & database. |
+| **1. Konfigurasi terpusat lewat `apiFetch`** | **5%** | • `frontend/js/config.js`<br>• `frontend/js/api.js` (`apiFetch`)<br>• `frontend/js/index.js`<br>• `backend/config/cors.php` | Base URL disimpan terpusat di `config.js` (`API_BASE_URL`). Seluruh request (`GET`, `POST`, `DELETE`) berjalan melalui satu fungsi **`apiFetch(endpoint, options)`** yang otomatis menyusun URL, melampirkan header `Accept`/`Content-Type`/`Authorization`, memeriksa `response.ok`, dan melempar error terstruktur (`error.status`, `error.body`). |
+| **2. `GET`, `POST`, `DELETE` buku** | **5%** | • `frontend/index.html` (`<form id="book-form" novalidate>`, `#error-title`, `#error-author`, `#error-file_path`)<br>• `frontend/js/index.js` (`fetchBooks`, `submitBook`, `deleteBook`, `renderFieldErrors`)<br>• `backend/app/Http/Controllers/BookController.php` & `StoreBookRequest.php` | • **`GET /api/books`:** Loading state (`Memuat data buku...`), render data asli database, dan error state jika gagal.<br>• **`POST /api/books`:** Pencegahan double-submit, sukses `201` auto-refresh tanpa reload, gagal `422` tampil per field (bukan `alert()` generik).<br>• **`DELETE /api/books/{id}`:** Meminta konfirmasi `confirm()` sebelum menghapus; jika dibatalkan **tidak ada request terkirim**, jika dikonfirmasi buku hilang dari UI & database. |
 
 ---
 
@@ -29,5 +29,5 @@ CODELAB-4-WEB/
     └── js/
         ├── config.js            # Sentralisasi API_BASE_URL
         ├── api.js               # Fungsi terpusat apiFetch()
-        └── app.js               # fetchBooks(), submitBook(), deleteBook()
+        └── index.js             # fetchBooks(), submitBook(), deleteBook()
 ```
