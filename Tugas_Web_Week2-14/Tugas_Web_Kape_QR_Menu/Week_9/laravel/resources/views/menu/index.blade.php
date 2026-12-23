@@ -4,7 +4,13 @@
 <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-12 relative min-h-screen">
     <main class="flex flex-col items-center w-full flex-1">
         <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#1A110A] mb-2 tracking-tight capitalize">Menu</h1>
-        <p class="text-xs md:text-sm font-medium text-[#5C4A3D] mb-6 md:mb-8 text-center px-4">Pesan langsung dari meja kamu</p>
+        <p class="text-xs md:text-sm font-medium text-[#5C4A3D] mb-4 text-center px-4">Pesan langsung dari meja kamu</p>
+        <div class="mb-6">
+            <a href="{{ route('menu.create') }}" class="inline-block px-5 py-2.5 rounded-full bg-[#1A110A] text-[#D5B99F] text-xs md:text-sm font-semibold hover:opacity-90 transition">+ Tambah Menu</a>
+        </div>
+        @if(session('success'))
+            <div class="mb-4 px-4 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-sm font-medium">{{ session('success') }}</div>
+        @endif
 
         <form method="GET" action="{{ route('menu.index') }}" class="w-full max-w-2xl mb-6 md:mb-8 relative px-4 md:px-0">
             @if($activeCategory && strtolower($activeCategory) !== 'all')
@@ -76,6 +82,14 @@
                         >
                             {{ $isHabis ? 'Habis' : 'Order Now (' . $menu->harga_formatted . ')' }}
                         </button>
+                        <div class="flex items-center justify-center gap-2 mt-3 w-full">
+                            <a href="{{ route('menu.edit', $menu->id) }}" class="flex-1 py-1.5 px-3 text-xs font-semibold rounded-lg border border-[#1A110A]/30 text-[#1A110A] hover:bg-[#1A110A] hover:text-[#D5B99F] transition text-center">Edit</a>
+                            <form action="{{ route('menu.destroy', $menu->id) }}" method="POST" class="flex-1" onsubmit="return confirm('Hapus menu ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="w-full py-1.5 px-3 text-xs font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700 transition">Hapus</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             @endforeach

@@ -1,0 +1,272 @@
+[
+ {
+  "id": 1,
+  "nama": "white coffie",
+  "gambar": "asset/white coffie.jpeg",
+  "harga": 25000,
+  "kategori": "Minuman",
+  "deskripsi": "Perpaduan kopi lembut dengan susu creamy yang pas dinikmati kapan saja.",
+  "rating": 4.6
+ },
+ {
+  "id": 2,
+  "nama": "Americano",
+  "gambar": "asset/images.jpeg",
+  "harga": 20000,
+  "kategori": "Minuman",
+  "deskripsi": "Espresso murni yang dilarutkan dengan air panas menghasilkan cita rasa klasik nan tegas.",
+  "rating": 4.7
+ },
+ {
+  "id": 3,
+  "nama": "Espresso",
+  "gambar": "asset/Espresso.jpeg",
+  "harga": 18000,
+  "kategori": "Minuman",
+  "deskripsi": "Ekstraksi kopi murni dengan aroma pekat dan crema tebal yang memikat.",
+  "rating": 4.5
+ },
+ {
+  "id": 4,
+  "nama": "Latte Art",
+  "gambar": "asset/Latte Art.jpeg",
+  "harga": 28000,
+  "kategori": "Minuman",
+  "deskripsi": "Susu steam halus berpadu espresso dengan kreasi seni barista yang indah.",
+  "rating": 4.9
+ },
+ {
+  "id": 5,
+  "nama": "Mocha",
+  "gambar": "asset/Mocha.jpeg",
+  "harga": 30000,
+  "kategori": "Minuman",
+  "deskripsi": "Harmoni sempurna antara cokelat pekat premium dan espresso gurih.",
+  "rating": 4.8
+ },
+ {
+  "id": 6,
+  "nama": "Macchiato",
+  "gambar": "asset/Macchiato.jpeg",
+  "harga": 26000,
+  "kategori": "Minuman",
+  "deskripsi": "Espresso intens dengan sentuhan lembut busa susu di atasnya.",
+  "rating": 4.6
+ },
+ {
+  "id": 7,
+  "nama": "Cold Brew",
+  "gambar": "asset/Cold Brew.jpeg",
+  "harga": 22000,
+  "kategori": "Minuman",
+  "deskripsi": "Seduhan dingin perlahan 12 jam menghasilkan rasa manis alami rendah keasaman.",
+  "rating": 4.7
+ },
+ {
+  "id": 8,
+  "nama": "Affogato",
+  "gambar": "asset/Affogato.jpeg",
+  "harga": 35000,
+  "kategori": "Minuman",
+  "deskripsi": "Kombinasi klasik es krim vanila manis yang disiram espresso panas.",
+  "rating": 4.5
+ },
+ {
+  "id": 9,
+  "nama": "Matcha Latte",
+  "gambar": "asset/Matcha Latte.jpeg",
+  "harga": 28000,
+  "kategori": "Minuman",
+  "deskripsi": "Matcha otentik Jepang dipadukan dengan susu segar yang menenangkan jiwa.",
+  "rating": 4.9
+ },
+ {
+  "id": 10,
+  "nama": "Lemon Iced Tea",
+  "gambar": "asset/Lemon Iced Tea.jpeg",
+  "harga": 15000,
+  "kategori": "Minuman",
+  "deskripsi": "Kesegaran teh hitam berpadu perasan lemon asli pelepas dahaga.",
+  "rating": 4.8
+ },
+ {
+  "id": 11,
+  "nama": "Nasi Goreng Spesial",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 35000,
+  "kategori": "Makanan",
+  "deskripsi": "Nasi goreng harum rempah istimewa dilengkapi telur mata sapi dan ayam suwir.",
+  "rating": 4.6
+ },
+ {
+  "id": 12,
+  "nama": "Mie Tek-Tek Goreng",
+  "gambar": "asset/Mie Tek-Tek Goreng.jpeg",
+  "harga": 25000,
+  "kategori": "Makanan",
+  "deskripsi": "Mie goreng tradisional dengan bumbu medok khas malam hari.",
+  "rating": 4.7
+ },
+ {
+  "id": 13,
+  "nama": "Ayam Bakar Taliwang",
+  "gambar": "asset/Ayam Bakar Taliwang.jpeg",
+  "harga": 40000,
+  "kategori": "Makanan",
+  "deskripsi": "Ayam bakar dengan lumuran bumbu pedas manis gurih khas Lombok.",
+  "rating": 4.5
+ },
+ {
+  "id": 14,
+  "nama": "Ikan Bakar Jimbaran",
+  "gambar": "asset/Ikan Bakar Jimbaran.jpg",
+  "harga": 50000,
+  "kategori": "Makanan",
+  "deskripsi": "Ikan segar dipanggang dengan olesan saus khas pesisir pantai Bali.",
+  "rating": 4.9
+ },
+ {
+  "id": 15,
+  "nama": "Spaghetti Carbonara",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 45000,
+  "kategori": "Makanan",
+  "deskripsi": "Pasta creamy dengan lelehan keju parmesan, daging asap, dan rempah Italia.",
+  "rating": 4.8
+ },
+ {
+  "id": 16,
+  "nama": "Grilled Beef Steak",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 85000,
+  "kategori": "Makanan",
+  "deskripsi": "Potongan daging sapi tenderloin panggang dengan saus lada hitam gurih.",
+  "rating": 4.6
+ },
+ {
+  "id": 17,
+  "nama": "Sushi Roll Platter",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 55000,
+  "kategori": "Makanan",
+  "deskripsi": "Aneka sushi gulung segar berisi salmon, alpukat, dan saus spicy mayo.",
+  "rating": 4.7
+ },
+ {
+  "id": 18,
+  "nama": "Crispy Fried Chicken",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 30000,
+  "kategori": "Makanan",
+  "deskripsi": "Ayam goreng keemasan super renyah di luar, empuk dan juicy di dalam.",
+  "rating": 4.5
+ },
+ {
+  "id": 19,
+  "nama": "Spicy Ramen Bowl",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 42000,
+  "kategori": "Makanan",
+  "deskripsi": "Mie ramen kenyal dalam kuah kaldu pedas kaya rasa dengan topping lengkap.",
+  "rating": 4.9
+ },
+ {
+  "id": 20,
+  "nama": "Healthy Garden Salad",
+  "gambar": "asset/nasi.jpeg",
+  "harga": 28000,
+  "kategori": "Makanan",
+  "deskripsi": "Campuran sayuran hijau organik segar disajikan dengan dressing zesty lemon.",
+  "rating": 4.8
+ },
+ {
+  "id": 21,
+  "nama": "French Fries",
+  "gambar": "asset/French Fries.jpeg",
+  "harga": 15000,
+  "kategori": "Snack",
+  "deskripsi": "Kentang goreng gurih garing dengan taburan garam laut pilihan.",
+  "rating": 4.6
+ },
+ {
+  "id": 22,
+  "nama": "Onion Rings",
+  "gambar": "asset/Onion Rings.jpeg",
+  "harga": 18000,
+  "kategori": "Snack",
+  "deskripsi": "Bawang bombay lapis tepung krispi renyah cocok dicocol saus tartar.",
+  "rating": 4.7
+ },
+ {
+  "id": 23,
+  "nama": "Mozzarella Sticks",
+  "gambar": "asset/Mozzarella Sticks.jpeg",
+  "harga": 25000,
+  "kategori": "Snack",
+  "deskripsi": "Stik keju mozzarella lumer berlapis tepung roti keemasan.",
+  "rating": 4.5
+ },
+ {
+  "id": 24,
+  "nama": "Buffalo Wings",
+  "gambar": "asset/Buffalo Wings.jpeg",
+  "harga": 30000,
+  "kategori": "Snack",
+  "deskripsi": "Sayap ayam goreng renyah berlumur saus pedas asam khas Amerika.",
+  "rating": 4.9
+ },
+ {
+  "id": 25,
+  "nama": "Spicy Chicken Wings",
+  "gambar": "asset/Spicy Chicken Wings.jpeg",
+  "harga": 32000,
+  "kategori": "Snack",
+  "deskripsi": "Sayap ayam pedas ekstra rempah nusantara yang menggugah selera.",
+  "rating": 4.8
+ },
+ {
+  "id": 26,
+  "nama": "Caramel Popcorn",
+  "gambar": "asset/Caramel Popcorn.jpeg",
+  "harga": 12000,
+  "kategori": "Snack",
+  "deskripsi": "Jagung meletup manis berbalut saus karamel lezat renyah.",
+  "rating": 4.6
+ },
+ {
+  "id": 27,
+  "nama": "Churros Chocolate",
+  "gambar": "asset/Churros Chocolate.jpeg",
+  "harga": 22000,
+  "kategori": "Snack",
+  "deskripsi": "Kudapan khas Spanyol bertabur gula kayu manis dengan saus cokelat kental.",
+  "rating": 4.7
+ },
+ {
+  "id": 28,
+  "nama": "Glazed Donut",
+  "gambar": "asset/Glazed Donut.jpeg",
+  "harga": 10000,
+  "kategori": "Snack",
+  "deskripsi": "Donat empuk berbalut lapisan gula manis yang lumer di mulut.",
+  "rating": 4.5
+ },
+ {
+  "id": 29,
+  "nama": "Salted Pretzel",
+  "gambar": "asset/Salted Pretzel.jpeg",
+  "harga": 15000,
+  "kategori": "Snack",
+  "deskripsi": "Kue simpul khas Jerman bertekstur chewy dengan taburan kristal garam.",
+  "rating": 4.9
+ },
+ {
+  "id": 30,
+  "nama": "Garlic Bread",
+  "gambar": "asset/Garlic Bread.jpeg",
+  "harga": 18000,
+  "kategori": "Snack",
+  "deskripsi": "Roti baguette panggang renyah dengan olesan mentega bawang putih dan peterseli.",
+  "rating": 4.8
+ }
+]

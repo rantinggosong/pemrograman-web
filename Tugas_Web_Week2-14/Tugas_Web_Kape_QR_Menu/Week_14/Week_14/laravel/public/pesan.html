@@ -1,0 +1,50 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu Kape QR | Pesan dari Meja</title><meta name="description" content="Scan QR di meja, pilih makanan dan minuman, lalu pesan langsung ke kasir."><link rel="stylesheet" href="meja.css">
+<style>
+main{max-width:480px;margin:auto;padding:24px 20px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}h2{margin:24px 0 8px}
+#tabs{display:flex;gap:8px;overflow-x:auto}#tabs button{background:none;color:var(--mut)}#tabs .on{background:var(--soft);color:var(--acc)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 14px;margin:56px 0 20px}
+.card{background:var(--soft);border-radius:26px;padding:0 14px 16px;text-align:left;display:flex;flex-direction:column}.card:nth-child(4n+2),.card:nth-child(4n+3){background:#efe9dc}
+.card img{width:110px;height:110px;border-radius:50%;object-fit:cover;margin:-40px auto 12px;box-shadow:0 10px 20px #5a321940}
+.card small{display:flex;justify-content:space-between;color:var(--mut);margin-top:auto;padding-top:8px}
+#more{display:block;margin:auto}
+dialog{border:0;padding:0;width:min(480px,100%);max-height:100dvh;height:100dvh;background:var(--soft);color:var(--ink);overflow:auto}
+.top{text-align:center;padding:16px}.top>button{float:left;background:none;font-size:24px}
+#foto{width:230px;height:230px;border-radius:50%;object-fit:cover;border:8px solid #fff8;display:block;margin:40px auto 10px;cursor:pointer}
+.spin{animation:spin .9s ease-out}@keyframes spin{from{transform:rotate(-360deg) scale(.7)}}
+.sheet{background:#fff;border-radius:32px 32px 0 0;padding:28px 24px;display:grid;gap:16px}.sheet h2,.sheet p{margin:0;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+<main><header><h1>Menu</h1><b id="meja"></b></header>
+<input id="cari" type="search" placeholder="Cari makanan dan minuman">
+<h2>Menu Favorit</h2><nav id="tabs"></nav><div id="grid"></div><button id="more"></button></main>
+<dialog id="dlg"><div class="top"><button onclick="dlg.close()" aria-label="Kembali">‹</button><img id="foto" alt="" onclick="putar()"></div>
+<div class="sheet"><h2 id="nama"></h2><p id="desk"></p>
+<div class="row"><div><button onclick="ubah(-1)">−</button> <b id="jml"></b> <button onclick="ubah(1)">+</button></div><b id="harga"></b></div>
+<textarea id="catatan" maxlength="150" placeholder="Catatan, contoh: kurang manis, es terpisah"></textarea>
+<button class="pri" id="pesan">Pesan</button><p id="info" role="status"></p></div></dialog>
+<script>
+const $=id=>document.getElementById(id), rp=n=>'Rp '+n.toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const noMeja=parseInt(new URLSearchParams(location.search).get('meja'))||1;
+let menu=[],kat='Semua',batas=4,pilih,qty=1;
+$('meja').textContent='Meja '+noMeja;
+function render(){
+  $('tabs').innerHTML=['Semua','Makanan','Minuman','Snack'].map(k=>`<button class="${k===kat?'on':''}" data-k="${k}">${k}</button>`).join('');
+  const l=menu.filter(m=>(kat==='Semua'||m.kategori===kat)&&m.nama.toLowerCase().includes($('cari').value.toLowerCase()));
+  $('grid').innerHTML=l.slice(0,batas).map(m=>`<button class="card" data-id="${m.id}"><img src="${esc(m.gambar)}" alt="${esc(m.nama)}" width="110" height="110" loading="lazy"><b>${esc(m.nama)}</b><small><span>${m.kategori}</span><span>★ ${m.rating}</span></small></button>`).join('')||'<p>Menu tidak ditemukan.</p>';
+  $('more').hidden=l.length<=4; $('more').textContent=batas<l.length?'Lihat lebih banyak':'Lihat lebih sedikit';
+  $('more').onclick=()=>{batas=batas<l.length?batas+4:4;render()};
+}
+function putar(){const f=$('foto');f.classList.remove('spin');void f.offsetWidth;f.classList.add('spin')}
+function ubah(n){qty=Math.min(20,Math.max(1,qty+n));$('jml').textContent=qty;$('harga').textContent=rp(pilih.harga*qty)}
+$('tabs').onclick=e=>{const k=e.target.dataset.k;if(k){kat=k;batas=4;render()}};
+$('cari').oninput=()=>{batas=4;render()};
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;pilih=menu.find(m=>m.id==c.dataset.id);qty=1;
+  $('foto').src=pilih.gambar;$('foto').alt=pilih.nama;$('nama').textContent=pilih.nama;$('desk').textContent=pilih.deskripsi;$('catatan').value='';$('info').textContent='';ubah(0);$('dlg').showModal();putar()};
+$('pesan').onclick=async()=>{$('pesan').disabled=true;
+  try{const r=await fetch('/api/meja/orders',{method:'POST',body:JSON.stringify({menuId:pilih.id,qty,meja:noMeja,catatan:$('catatan').value})});if(!r.ok)throw 0;$('info').textContent='Pesanan terkirim ke kasir.';$('catatan').value=''}
+  catch{$('info').textContent='Gagal mengirim. Coba lagi.'}
+  $('pesan').disabled=false};
+fetch('/api/meja/menu').then(r=>r.json()).then(d=>{menu=d;render()});
+</script></html>

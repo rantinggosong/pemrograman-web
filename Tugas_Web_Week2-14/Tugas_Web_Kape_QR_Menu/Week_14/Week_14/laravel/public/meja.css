@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap');
+:root{--bg:#fbf7f2;--ink:#2b1e17;--mut:#8b7b70;--acc:#b85c30;--soft:#f6e1d3}
+*{box-sizing:border-box;margin:0}body{font-family:Quicksand,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;background:var(--soft);border-radius:12px;padding:10px 16px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;border:1px solid #eaded4;border-radius:12px;background:#fff}
+.pri{background:var(--acc);color:#fff}
