@@ -1318,3 +1318,9 @@ img {
         transition: none !important;
     }
 }
+
+/* Lonceng notifikasi di header menu user */
+.kape-header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+#kape-notif-clear { margin-left: auto; padding: 4px 10px; min-height: 0; font-size: 12px; }
+#kape-notif-count + #kape-notif-clear { margin-left: 8px; }
+#kape-notif-clear[hidden] { display: none; }

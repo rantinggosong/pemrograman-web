@@ -8,7 +8,24 @@
 <div class="kape-phone-frame">
     <header class="kape-header">
         <h1 class="kape-title">Menu</h1>
-        <span id="kape-table-badge" class="kape-table-badge" hidden></span>
+        <div class="kape-header-actions">
+            <span id="kape-table-badge" class="kape-table-badge" hidden></span>
+
+            <div class="kape-bell-wrap">
+                <button id="kape-bell-btn" class="kape-bell-btn" type="button" aria-label="Notifikasi pesanan" aria-expanded="false" aria-controls="kape-notif-panel">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span id="kape-bell-badge" class="kape-bell-badge" hidden>0</span>
+                </button>
+
+                <div id="kape-notif-panel" class="kape-notif-panel" hidden>
+                    <div class="kape-notif-head"><span>Status Pesanan</span><button id="kape-notif-clear" type="button" class="kape-btn kape-btn--soft">Bersihkan</button></div>
+                    <div id="kape-notif-list" class="kape-notif-list"></div>
+                </div>
+            </div>
+        </div>
     </header>
 
     <div class="kape-search-wrap">

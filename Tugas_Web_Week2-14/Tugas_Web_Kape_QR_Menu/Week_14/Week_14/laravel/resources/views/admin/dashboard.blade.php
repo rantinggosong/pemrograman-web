@@ -17,11 +17,7 @@
         </div>
 
         <nav class="kape-admin-actions" aria-label="Navigasi cepat admin">
-            <a href="/menu" class="kape-link-pill">Lihat Menu</a>
-            <a href="/menu?meja=01" class="kape-link-pill">QR Meja 01</a>
-            <a href="/menu?meja=05" class="kape-link-pill">QR Meja 05</a>
-            <a href="/programs" class="kape-link-pill">Programs W12</a>
-            <button id="kape-reset-btn" type="button" class="kape-link-pill kape-link-pill--danger">Reset Demo</button>
+            <a id="kape-lihat-menu" href="#kape-crud-heading" class="kape-link-pill">Lihat Menu</a>
 
             <div class="kape-bell-wrap">
                 <button id="kape-bell-btn" class="kape-bell-btn" type="button" aria-label="Notifikasi pesanan masuk" aria-expanded="false" aria-controls="kape-notif-panel">
@@ -36,6 +32,7 @@
                     <div class="kape-notif-head">
                         <span>Pesanan Baru</span>
                         <span id="kape-notif-count">0 item</span>
+                        <button id="kape-notif-clear" type="button" class="kape-btn kape-btn--soft">Bersihkan</button>
                     </div>
                     <div id="kape-notif-list" class="kape-notif-list"></div>
                 </div>
@@ -93,8 +90,8 @@
                         </select>
                     </div>
                     <div class="kape-field">
-                        <label for="menu-gambar">Gambar Lokal</label>
-                        <select id="menu-gambar" class="kape-select"></select>
+                        <label for="menu-gambar">Upload Gambar</label>
+                        <input id="menu-gambar" class="kape-input" type="file" accept="image/*">
                     </div>
                     <div class="kape-field kape-field--full">
                         <label for="menu-deskripsi">Deskripsi</label>

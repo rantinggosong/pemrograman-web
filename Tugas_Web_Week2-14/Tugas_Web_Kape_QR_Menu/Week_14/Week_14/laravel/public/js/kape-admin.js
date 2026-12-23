@@ -42,18 +42,33 @@
         }, 2800);
     }
 
-    function populateImageOptions() {
-        gambarInput.innerHTML = '';
-        store.LOCAL_IMAGES.forEach(function (img) {
-            const opt = document.createElement('option');
-            opt.value = img.path;
-            opt.textContent = img.label;
-            gambarInput.appendChild(opt);
+      
+    function bacaGambar(file) {
+        return new Promise(function (resolve, reject) {
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = function () {
+                const skala = Math.min(1, 500 / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * skala);
+                canvas.height = Math.round(img.height * skala);
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                resolve(canvas.toDataURL('image/jpeg', 0.8));
+            };
+            img.onerror = function () {
+                URL.revokeObjectURL(url);
+                reject(new Error('Bukan gambar'));
+            };
+            img.src = url;
         });
     }
 
     function renderNotifications(orders) {
-        const newOrders = orders.filter(function (o) { return o.status === 'Baru'; });
+        const newOrders = orders.filter(function (o) { return o.status === 'Baru' && !o.bersih_admin; });
         const count = newOrders.length;
 
         bellBadge.textContent = count > 99 ? '99+' : String(count);
@@ -61,6 +76,7 @@
         notifCount.textContent = count + ' baru';
 
         notifList.innerHTML = '';
+        document.getElementById('kape-notif-clear').hidden = count === 0;
         if (count === 0) {
             const empty = document.createElement('p');
             empty.className = 'kape-notif-empty';
@@ -289,38 +305,60 @@
         renderMenus();
     }
 
-    menuForm.addEventListener('submit', function (e) {
+      menuForm.addEventListener('submit', async function (e) {
         e.preventDefault();
+        const id = editIdInput.value;
         const payload = {
             nama: namaInput.value,
             kategori: kategoriInput.value,
             harga: hargaInput.value,
             rating: ratingInput.value,
             status: statusInput.value,
-            gambar: gambarInput.value,
             deskripsi: deskripsiInput.value,
             is_favorite: favoriteInput.checked,
         };
 
         if (!payload.nama.trim()) return;
 
-        if (editIdInput.value) {
-            store.updateMenu(Number(editIdInput.value), payload);
-            showToast('Menu berhasil diperbarui');
-        } else {
-            store.addMenu(payload);
-            showToast('Menu baru ditambahkan');
+        submitBtn.disabled = true;
+        try {
+            const file = gambarInput.files[0];
+            if (file) payload.gambar = await bacaGambar(file);
+
+            if (id) {
+                store.updateMenu(Number(id), payload);
+                showToast('Menu berhasil diperbarui');
+            } else {
+                store.addMenu(payload);
+                showToast('Menu baru ditambahkan');
+            }
+            resetForm();
+        } catch (_) {
+            showToast('Gagal menyimpan. Coba gambar lain.');
         }
-        resetForm();
+        submitBtn.disabled = false;
     });
 
     cancelBtn.addEventListener('click', resetForm);
 
-    resetBtn.addEventListener('click', function () {
+    document.getElementById('kape-lihat-menu').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('kape-crud-heading').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    if (resetBtn) resetBtn.addEventListener('click', function () {
         if (!window.confirm('Reset semua pesanan dan kembalikan 26 menu default?')) return;
         store.resetDemo();
         resetForm();
         showToast('Data demo direset ke default');
+    });
+
+    document.getElementById('kape-notif-clear').addEventListener('click', function (e) {
+        e.stopPropagation();
+        const ids = store.getOrders()
+            .filter(function (o) { return o.status === 'Baru'; })
+            .map(function (o) { return o.id; });
+        store.clearNotifications(ids, 'bersih_admin');
     });
 
     bellBtn.addEventListener('click', function (e) {

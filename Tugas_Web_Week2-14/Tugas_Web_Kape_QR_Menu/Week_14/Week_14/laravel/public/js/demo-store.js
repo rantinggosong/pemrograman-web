@@ -527,9 +527,38 @@
             return o.id === id;
         });
         if (idx === -1) return null;
+        if (orders[idx].status !== status) {
+            // Badge user muncul saat status jadi Diproses atau Selesai
+            orders[idx].belum_dibaca = status !== 'Baru';
+            orders[idx].bersih_user = false;
+        }
         orders[idx].status = status;
         saveOrders(orders);
         return orders[idx];
+    }
+
+    function markOrdersRead(ids) {
+        const orders = getOrders();
+        let changed = false;
+        orders.forEach(function (o) {
+            if (o.belum_dibaca && ids.includes(o.id)) {
+                o.belum_dibaca = false;
+                changed = true;
+            }
+        });
+        if (changed) saveOrders(orders);
+    }
+
+    // Hanya menyembunyikan dari panel notifikasi, pesanan tidak dihapus
+    function clearNotifications(ids, field) {
+        const orders = getOrders();
+        orders.forEach(function (o) {
+            if (ids.includes(o.id)) {
+                o[field] = true;
+                if (field === 'bersih_user') o.belum_dibaca = false;
+            }
+        });
+        saveOrders(orders);
     }
 
     function deleteOrder(id) {
@@ -596,6 +625,8 @@
         getOrders: getOrders,
         addOrder: addOrder,
         updateOrderStatus: updateOrderStatus,
+        markOrdersRead: markOrdersRead,
+        clearNotifications: clearNotifications,
         deleteOrder: deleteOrder,
         resetDemo: resetDemo,
         getTableFromUrl: getTableFromUrl,

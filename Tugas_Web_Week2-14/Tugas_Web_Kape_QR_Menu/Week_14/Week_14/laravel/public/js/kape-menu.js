@@ -27,6 +27,11 @@
     const orderBtn = document.getElementById('kape-order-btn');
     const toastEl = document.getElementById('kape-toast');
 
+    const bellBtn = document.getElementById('kape-bell-btn');
+    const bellBadge = document.getElementById('kape-bell-badge');
+    const notifPanel = document.getElementById('kape-notif-panel');
+    const notifList = document.getElementById('kape-notif-list');
+
     let activeCategory = 'Semua';
     let searchQuery = '';
     let visibleCount = STEP;
@@ -43,6 +48,84 @@
             tableBadge.hidden = true;
         }
     }
+
+    function renderNotifications() {
+        const meja = tableCode || 'Tanpa Meja';
+        const orders = store.getOrders().filter(function (o) { return o.meja === meja && !o.bersih_user; });
+        const unread = orders.filter(function (o) { return o.belum_dibaca; });
+        // Panel terbuka di tab yang sedang dilihat = sudah dibaca
+        const seen = !notifPanel.hidden && document.visibilityState === 'visible';
+        const count = seen ? 0 : unread.length;
+
+        bellBadge.textContent = count > 99 ? '99+' : String(count);
+        bellBadge.hidden = count === 0;
+        bellBtn.setAttribute('aria-label', 'Notifikasi pesanan' + (count ? ', ' + count + ' baru' : ''));
+
+        notifList.innerHTML = '';
+        document.getElementById('kape-notif-clear').hidden = orders.length === 0;
+        if (orders.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'kape-notif-empty';
+            empty.textContent = 'Tidak ada notifikasi.';
+            notifList.appendChild(empty);
+        }
+
+        orders.forEach(function (order) {
+            const item = document.createElement('div');
+            item.className = 'kape-notif-item';
+
+            const top = document.createElement('div');
+            top.className = 'kape-notif-item-top';
+            const name = document.createElement('span');
+            name.textContent = order.nama + ' x' + order.qty;
+            const status = document.createElement('span');
+            status.textContent = order.status === 'Baru' ? 'Menunggu' : order.status;
+            top.appendChild(name);
+            top.appendChild(status);
+
+            const meta = document.createElement('div');
+            meta.className = 'kape-notif-item-meta';
+            meta.textContent = 'Dipesan ' + order.waktu;
+
+            item.appendChild(top);
+            item.appendChild(meta);
+            notifList.appendChild(item);
+        });
+
+        if (seen && unread.length) {
+            store.markOrdersRead(unread.map(function (o) { return o.id; }));
+        }
+    }
+
+    function setNotifOpen(open) {
+        notifPanel.hidden = !open;
+        bellBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        renderNotifications();
+    }
+
+    document.getElementById('kape-notif-clear').addEventListener('click', function () {
+        const meja = tableCode || 'Tanpa Meja';
+        const ids = store.getOrders()
+            .filter(function (o) { return o.meja === meja; })
+            .map(function (o) { return o.id; });
+        store.clearNotifications(ids, 'bersih_user');
+    });
+
+    bellBtn.addEventListener('click', function () {
+        setNotifOpen(notifPanel.hidden);
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!notifPanel.hidden && !notifPanel.contains(e.target) && !bellBtn.contains(e.target)) {
+            setNotifOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !notifPanel.hidden) setNotifOpen(false);
+    });
+
+    document.addEventListener('visibilitychange', renderNotifications);
 
     function getCategories() {
         const menus = store.getMenus();
@@ -332,12 +415,14 @@
     });
 
     store.subscribe(function () {
+        renderNotifications();
         renderCategories();
         renderMenus(false);
     });
 
     updateTableBadge();
     store.init().then(function () {
+        renderNotifications();
         renderCategories();
         renderMenus(false);
     });
