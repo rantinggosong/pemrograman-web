@@ -42,7 +42,6 @@
         }, 2800);
     }
 
-      
     function bacaGambar(file) {
         return new Promise(function (resolve, reject) {
             const url = URL.createObjectURL(file);
@@ -203,6 +202,7 @@
         ratingInput.value = '4.7';
         statusInput.value = 'Tersedia';
         submitBtn.textContent = 'Tambah Menu';
+        submitBtn.classList.remove('is-editing');
         cancelBtn.hidden = true;
     }
 
@@ -213,10 +213,11 @@
         hargaInput.value = String(menu.harga);
         ratingInput.value = String(menu.rating);
         statusInput.value = menu.status;
-        gambarInput.value = menu.gambar;
+        gambarInput.value = '';
         deskripsiInput.value = menu.deskripsi || '';
         favoriteInput.checked = Boolean(menu.is_favorite);
-        submitBtn.textContent = 'Simpan Perubahan';
+        submitBtn.textContent = 'Simpan';
+        submitBtn.classList.add('is-editing');
         cancelBtn.hidden = false;
         menuForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -305,7 +306,7 @@
         renderMenus();
     }
 
-      menuForm.addEventListener('submit', async function (e) {
+    menuForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const id = editIdInput.value;
         const payload = {
@@ -377,6 +378,5 @@
 
     store.subscribe(renderAll);
 
-    populateImageOptions();
     store.init().then(renderAll);
 })();

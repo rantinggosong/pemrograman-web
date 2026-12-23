@@ -1324,3 +1324,8 @@ img {
 #kape-notif-clear { margin-left: auto; padding: 4px 10px; min-height: 0; font-size: 12px; }
 #kape-notif-count + #kape-notif-clear { margin-left: 8px; }
 #kape-notif-clear[hidden] { display: none; }
+
+#menu-submit-btn.is-editing {
+    background-color: #F97316;
+    color: #FFFFFF;
+}
